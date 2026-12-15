@@ -18,7 +18,7 @@ class USonicSensor {
   uint8_t _echo;
 
  public:
-  void begin(uint8_t trig = 2, uint8_t echo = 3) {
+  void begin(uint8_t trig = 3, uint8_t echo = 2) {
     _trig = trig;
     _echo = echo;
     pinMode(_trig, OUTPUT);
