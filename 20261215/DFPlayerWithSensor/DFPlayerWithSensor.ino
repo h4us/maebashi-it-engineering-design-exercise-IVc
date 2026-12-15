@@ -47,9 +47,9 @@ class USonicSensor {
 
 USonicSensor ussens;
 bool playing = false;
+unsigned long timer;
 
-void setup()
-{
+void setup() {
 #if (defined ESP32)
   FPSerial.begin(9600, SERIAL_8N1, D3, D2);
 #else
@@ -74,14 +74,14 @@ void setup()
 
   myDFPlayer.volume(15);  //Set volume value. From 0 to 30
 
+  timer = millis();
   ussens.begin();
 }
 
-void loop()
-{
-  static unsigned long timer = millis();
+void loop() {
+  unsigned long _now = millis();
 
-  if (millis() - timer > 66) { // ~15fps
+  if (_now - timer > 66) { // ~15fps
     float dist = ussens.getDistance();
 
     if (dist < 300) {
@@ -99,6 +99,6 @@ void loop()
       }
     }
 
-    timer = millis();
+    timer = _now;
   }
 }
